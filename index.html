@@ -177,7 +177,7 @@ del equipo clínico: control antes de cada ciclo, días orales, farmacia, salas 
     detecta &lt;b&gt;toxicidad&lt;/b&gt; (por ejemplo, defensas bajas en el examen de sangre), el ciclo completo se posterga en bloque, sin
     salir de la &lt;b&gt;tolerancia&lt;/b&gt; que fija su protocolo. Como el agendamiento es dinámico, el sistema reasigna al paciente
     automáticamente: el sillón queda libre para otro paciente y la farmacia recibe aviso.&lt;/p&gt;
-  &lt;div class=&quot;card&quot; style=&quot;padding:10px 12px&quot;&gt;&lt;svg viewBox=&quot;0 0 1180 300&quot; id=&quot;svCiclo&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
+  &lt;div class=&quot;card&quot; style=&quot;padding:10px 12px&quot;&gt;&lt;svg viewBox=&quot;0 0 1180 262&quot; id=&quot;svCiclo&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
   &lt;div class=&quot;g5&quot; style=&quot;margin-top:14px&quot;&gt;
     &lt;div class=&quot;card&quot;&gt;&lt;h3 style=&quot;margin-top:0&quot;&gt;Primero el control&lt;/h3&gt;&lt;p&gt;Ningún ciclo se agenda antes de su control con el
       oncólogo, y debe empezar dentro de los 7 días siguientes. Mientras antes, mejor.&lt;/p&gt;&lt;/div&gt;
@@ -911,7 +911,7 @@ $(&#x27;chipsCat&#x27;).innerHTML = CATS.map(c =&gt; `&lt;span class=&quot;chip&
   const ctlT = txt(sv, 0, Y.onc + 30, &#x27;&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 11, &#x27;font-weight&#x27;: 700});
   const espera = txt(sv, 0, Y.onc + 4, &#x27;&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 11.5, &#x27;font-weight&#x27;: 700, fill: &#x27;#1F7A50&#x27;});
   const flecha = el(&#x27;line&#x27;, {y1: Y.onc, y2: Y.onc, stroke: &#x27;#2E9E6B&#x27;, &#x27;stroke-width&#x27;: 2, &#x27;stroke-dasharray&#x27;: &#x27;4 3&#x27;}, sv);
-  const msg = txt(sv, 590, 282, &#x27;&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 13, &#x27;font-weight&#x27;: 700, fill: &#x27;#1D3557&#x27;});
+  const msg = {textContent: &#x27;&#x27;};  // sin mensajes dinamicos bajo el diagrama
   const C0 = 1, S0 = 3, C1 = 6, S1 = 8, T = 14;
   anims.push(t =&gt; {
     const k = t % T;
