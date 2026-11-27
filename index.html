@@ -171,7 +171,8 @@ del equipo clínico: control antes de cada ciclo, días orales, farmacia, salas 
 &lt;div class=&quot;sec&quot;&gt;
   &lt;div class=&quot;sh&quot;&gt;&lt;span class=&quot;num&quot;&gt;02&lt;/span&gt;&lt;h2&gt;Un ciclo de quimioterapia, paso a paso&lt;/h2&gt;&lt;/div&gt;
   &lt;p class=&quot;lead&quot;&gt;El tratamiento se organiza en &lt;b&gt;ciclos&lt;/b&gt;, y cada ciclo tiene sus días (por ejemplo, el día 1 y el día 8).
-    La animación muestra un ciclo con sesiones en sillón los días 1 y 8 y una droga oral que el paciente toma en casa. Primero
+    La animación muestra un &lt;b&gt;esquema mixto&lt;/b&gt;: sesiones en sillón los días 1 y 8, y una droga oral que el paciente toma en casa
+    los días 1 a 10. Los días de sillón también la toma, en casa (por ejemplo, en la noche), como en el esquema CAPOX. Primero
     va el control con el oncólogo; después, en un plazo de hasta 7 días, empieza el ciclo. Si el médico cancela el control o
     detecta &lt;b&gt;toxicidad&lt;/b&gt; (por ejemplo, defensas bajas en el examen de sangre), el ciclo completo se posterga en bloque, sin
     salir de la &lt;b&gt;tolerancia&lt;/b&gt; que fija su protocolo. Como el agendamiento es dinámico, el sistema reasigna al paciente
@@ -183,15 +184,15 @@ del equipo clínico: control antes de cada ciclo, días orales, farmacia, salas 
     &lt;div class=&quot;card&quot;&gt;&lt;h3 style=&quot;margin-top:0&quot;&gt;El ciclo se mueve en bloque&lt;/h3&gt;&lt;p&gt;Los días del ciclo se cuentan desde el día 1
       (día 1, día 8, día 15). Si cambia el inicio, todos se mueven juntos. Cada día admite una tolerancia pequeña, por
       ejemplo dar el día 8 el día 7 o el 9.&lt;/p&gt;&lt;/div&gt;
-    &lt;div class=&quot;card&quot;&gt;&lt;h3 style=&quot;margin-top:0&quot;&gt;Los días orales no usan sillón&lt;/h3&gt;&lt;p&gt;Si la droga es oral, el paciente la toma
-      en casa: queda en su calendario, pero no ocupa sillón ni personal.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;&lt;h3 style=&quot;margin-top:0&quot;&gt;Los días solo orales no usan sillón&lt;/h3&gt;&lt;p&gt;Si ese día solo hay droga oral, el
+      paciente la toma en casa: queda en su calendario, pero no ocupa sillón ni personal.&lt;/p&gt;&lt;/div&gt;
     &lt;div class=&quot;card&quot;&gt;&lt;h3 style=&quot;margin-top:0&quot;&gt;La droga vence&lt;/h3&gt;&lt;p&gt;La farmacia prepara las drogas el día anterior y muchas
       pierden su efecto en 12 a 14 horas: deben usarse a más tardar la mañana siguiente.&lt;/p&gt;&lt;/div&gt;
     &lt;div class=&quot;card&quot;&gt;&lt;h3 style=&quot;margin-top:0&quot;&gt;Si cancelan o hay toxicidad&lt;/h3&gt;&lt;p&gt;El ciclo se posterga dentro de su
       tolerancia, el sistema reasigna al paciente solo, el sillón se libera para otro y se avisa a farmacia para no preparar
       drogas que se perderían.&lt;/p&gt;&lt;/div&gt;
   &lt;/div&gt;
-  &lt;span class=&quot;fuente&quot;&gt;Control antes de cada ciclo: MINSAL, RPE N.º 24 (2026). Plazo de 7 días y vida útil de 12 a 14 horas:
+  &lt;span class=&quot;fuente&quot;&gt;Esquema mixto: CAPOX o XELOX, oxaliplatino en sillón el día 1 y capecitabina oral los días 1 a 14, desde la noche del día 1 (Cancer Care Ontario; University Hospital Southampton, NHS). Control antes de cada ciclo: MINSAL, RPE N.º 24 (2026). Plazo de 7 días y vida útil de 12 a 14 horas:
     equipo clínico (noviembre de 2026), por confirmar según cada esquema y droga.&lt;/span&gt;
 &lt;/div&gt;
 
@@ -881,7 +882,7 @@ $(&#x27;chipsCat&#x27;).innerHTML = CATS.map(c =&gt; `&lt;span class=&quot;chip&
     txt(fondo, cx(d), 24, `día ${d + 1}`, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, class: &#x27;lbl&#x27;});
   }
   [[&#x27;Oncólogo&#x27;, &#x27;control pre-ciclo&#x27;, Y.onc], [&#x27;Farmacia&#x27;, &#x27;prepara la droga&#x27;, Y.far], [&#x27;Sillón&#x27;, &#x27;sesión en el centro&#x27;, Y.sil],
-   [&#x27;En casa&#x27;, &#x27;droga oral&#x27;, Y.oral]].forEach(([a, b, y]) =&gt; {
+   [&#x27;En casa&#x27;, &#x27;droga oral, cada día&#x27;, Y.oral]].forEach(([a, b, y]) =&gt; {
     txt(sv, 0, y - 2, a, {&#x27;font-size&#x27;: 13, &#x27;font-weight&#x27;: 700, fill: &#x27;#1F2D3D&#x27;}); txt(sv, 0, y + 13, b, {class: &#x27;lbl&#x27;}); });
   const ven = el(&#x27;rect&#x27;, {y: 34, height: 214, rx: 8, fill: &#x27;#FFE7A3&#x27;, opacity: .45}, sv);
   const venT = txt(sv, 0, 245, &#x27;ventana para iniciar el ciclo: hasta 7 días tras el control&#x27;, {&#x27;font-size&#x27;: 11, &#x27;font-weight&#x27;: 700, fill: &#x27;#7A5200&#x27;});
@@ -903,7 +904,7 @@ $(&#x27;chipsCat&#x27;).innerHTML = CATS.map(c =&gt; `&lt;span class=&quot;chip&
   const libre = txt(sv, 0, Y.sil + 30, &#x27;sillón liberado&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 11, &#x27;font-weight&#x27;: 700, fill: &#x27;#64748B&#x27;});
   const avisoF = txt(sv, 0, Y.far + 22, &#x27;✕ aviso: no preparar&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 11, &#x27;font-weight&#x27;: 700, fill: RED});
   const etqF = txt(sv, 0, Y.far + 22, &#x27;se prepara la noche anterior · vence en 12–14 h&#x27;, {&#x27;font-size&#x27;: 10.5, fill: &#x27;#7A5200&#x27;});
-  const etqO = txt(sv, 0, Y.oral + 22, &#x27;días orales: no ocupan sillón&#x27;, {&#x27;font-size&#x27;: 10.5, fill: &#x27;#6C5DD3&#x27;});
+  const etqO = txt(sv, 0, Y.oral + 22, &#x27;días solo orales: no ocupan sillón&#x27;, {&#x27;font-size&#x27;: 10.5, fill: &#x27;#6C5DD3&#x27;});
   // Control con el oncologo
   const ctl = el(&#x27;g&#x27;, {}, sv), ctlC = el(&#x27;circle&#x27;, {r: 13}, ctl);
   const ctlX = txt(ctl, 0, 5, &#x27;C&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 12, &#x27;font-weight&#x27;: 800, fill: &#x27;#fff&#x27;});
