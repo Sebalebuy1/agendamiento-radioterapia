@@ -24,8 +24,9 @@
 <div class="cab">Tesis de Magíster · Universidad Adolfo Ibáñez · Sebastián Lebuy · Profesor guía: Guido Lagos</div>
 <h1>¿Cómo agendar mejor la quimioterapia?</h1>
 <p class="bajada">Esta página explica el problema que estudia la tesis y cómo lo resuelve. Las imágenes se mueven para mostrar
-cómo cambia una agenda real día a día; en algunas puedes hacer clic.</p>
-<div class="glos" id="glos"><h3>Palabras clave</h3><div class="g"><div><b>Quimioterapia</b>Tratamiento del cáncer con medicamentos, casi siempre por la vena. Se da en sesiones que siguen las fechas de un protocolo, por ejemplo una vez por semana o cada tres semanas.</div><div><b>Sillón de quimioterapia</b>Lugar donde el paciente recibe el medicamento, sentado, durante una o varias horas. Los sillones son pocos, por eso su agenda es tan importante.</div><div><b>Sesión y protocolo</b>Cada visita del paciente es una sesión. El protocolo fija cuántas sesiones tiene el tratamiento y cada cuántos días.</div><div><b>Enfermero/a oncológico</b>Profesional que prepara el tratamiento, conecta al paciente y lo vigila. Sin enfermería disponible, un sillón libre no se puede usar.</div><div><b>Paciente urgente</b>Debe empezar en 1 a 5 días (grupos P1 y P2). Se agenda en el primer día disponible.</div><div><b>Paciente programado</b>Puede esperar algunas semanas, pero no más allá de su fecha límite (grupos P3 y P4).</div><div><b>Carga de enfermería</b>Suma de la agudeza de los pacientes que atiende cada enfermero/a en un turno. La agudeza va de 1 (poca atención) a 3 (mucha).</div><div><b>GES</b>Garantías Explícitas en Salud: ley chilena que fija plazos máximos de atención para ciertos tipos de cáncer.</div></div></div>
+cómo cambia una agenda real día a día; en algunas puedes hacer clic. <b>Actualizada en noviembre de 2026</b> con las directrices
+del equipo clínico: control antes de cada ciclo, días orales, farmacia, salas y reagendamiento.</p>
+<div class="glos" id="glos"><h3>Palabras clave</h3><div class="g"><div><b>Quimioterapia</b>Tratamiento del cáncer con medicamentos (drogas), casi siempre por la vena y a veces por boca. Se da en ciclos.</div><div><b>Comité oncológico</b>Equipo de especialistas que define el objetivo del tratamiento: paliativo, tratamiento primario o preparar una cirugía.</div><div><b>Esquema</b>Conjunto de drogas que elige el oncólogo tratante según el tipo de cáncer y su gravedad. Por ejemplo, FOLFOX6 en cáncer de colon.</div><div><b>Protocolo</b>Ajuste de la dosis y de la forma de administrar el esquema en cada ciclo. Un ciclo puede variar respecto del esquema estándar.</div><div><b>Ciclo</b>Bloque del tratamiento con sus días (por ejemplo, día 1 y día 8) que se repite varias veces; el cáncer de colon puede requerir de 8 a 12 ciclos.</div><div><b>Control pre-ciclo</b>Consulta con el oncólogo antes de cada ciclo. Sin control no hay ciclo, y el ciclo debe empezar dentro de los 7 días siguientes.</div><div><b>Sesión en sillón u oral</b>Cada día de tratamiento. En sillón, el paciente recibe la droga en el centro; si es oral, la toma en casa y no usa sillón.</div><div><b>Farmacia oncológica</b>Prepara las drogas de cada sesión. Muchas pierden su efecto en 12 a 14 horas, así que se preparan justo a tiempo.</div><div><b>Sillón y sala</b>El sillón es donde el paciente recibe la droga, durante una o varias horas. Los sillones se agrupan en salas, cada una con su personal.</div><div><b>Enfermera/o y TENS</b>La enfermera prepara, conecta y vigila al paciente; el técnico en enfermería (TENS) apoya. Sin personal, un sillón libre no se puede usar.</div><div><b>Urgente y programado</b>Los urgentes deben empezar en pocos días (P1 y P2); los programados pueden esperar, sin pasar su fecha límite (P3 y P4).</div><div><b>GES y carga de enfermería</b>GES: ley chilena que fija plazos máximos para ciertos cánceres. Carga: suma de la atención que requieren los pacientes de cada enfermera/o.</div></div></div></div>
 <iframe id="f1" height="4400" scrolling="no" srcdoc="&lt;style&gt;
   :root{--navy:#1D3557;--blue:#2F6E9E;--blue2:#4C8DBF;--line:#D9E4EF;--panel:#F7FAFD;--txt:#1F2D3D;--mut:#64748B;
         --amb:#B98500;--ambbg:#FFF8E1;--red:#E63946;--ok:#2E9E6B;
@@ -87,6 +88,22 @@ cómo cambia una agenda real día a día; en algunas puedes hacer clic.</p>
   .refs{font-size:11px;color:var(--mut);margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
   .lbl{font-size:11px;fill:#64748B} .lblb{font-size:11.5px;font-weight:700;fill:#1F2D3D}
   @keyframes fl{to{stroke-dashoffset:-24}} .fl{stroke-dasharray:6 6;animation:fl 1.2s linear infinite}
+  .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .reglas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .regla{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .regla h3{font-size:14.5px;margin:7px 0 4px;color:var(--navy)} .regla p{margin:0;font-size:12.5px;color:#334155}
+  .tipo{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:1px 7px}
+  .tipo.dura{background:#FDECEE;color:#B4232F} .tipo.obj{background:#E4F5EC;color:#1F7A50} .tipo.par{background:#EAF2FA;color:#2F6E9E}
+  .ajus{background:linear-gradient(180deg,#F4F7FB,#FFFFFF);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+  .ajus .num{background:#475569}
+  .dirs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .dir{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .dir .dn{font-weight:800;color:var(--blue);font-size:15px;line-height:1.3} .dir h3{margin:0 0 2px;font-size:14px;color:var(--navy)}
+  .dir p{margin:0;font-size:12.5px;color:#334155;line-height:1.45}
+  .est{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .est.si{background:#E4F5EC;color:#1F7A50} .est.parte{background:#FFF8E1;color:#7A5200} .est.prox{background:#EEF2F6;color:#475569}
+  .pend{columns:2;column-gap:28px;font-size:13px;color:#334155;margin:8px 0 0;padding-left:18px} .pend li{margin:3px 0;break-inside:avoid}
+  .leyest{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#64748B;margin:0 0 12px}
 &lt;/style&gt;
 &lt;div id=&quot;esc&quot;&gt;
 
@@ -97,7 +114,8 @@ cómo cambia una agenda real día a día; en algunas puedes hacer clic.</p>
   &lt;p&gt;Cada día llegan al hospital personas con cáncer que necesitan quimioterapia, y no todas tienen la misma urgencia.
      Cuando llega cada una, hay que decidir en ese momento qué día empieza, sin saber quién llegará mañana. Esa decisión
      reserva por varias semanas un &lt;b&gt;sillón de quimioterapia&lt;/b&gt;, el tiempo de un &lt;b&gt;enfermero o enfermera&lt;/b&gt; que
-     atiende al paciente y parte de la &lt;b&gt;carga de trabajo&lt;/b&gt; que ese profesional puede asumir.&lt;/p&gt;
+     atiende al paciente y parte de la &lt;b&gt;carga de trabajo&lt;/b&gt; que ese profesional puede asumir. Además, cada ciclo solo
+     puede empezar después del &lt;b&gt;control con el oncólogo&lt;/b&gt;, y la &lt;b&gt;farmacia&lt;/b&gt; debe tener la droga lista a tiempo.&lt;/p&gt;
   &lt;svg viewBox=&quot;0 0 1112 130&quot; id=&quot;svHero&quot;&gt;&lt;/svg&gt;
   &lt;div class=&quot;chips&quot; id=&quot;chipsCat&quot;&gt;&lt;/div&gt;
 &lt;/div&gt;
@@ -118,24 +136,82 @@ cómo cambia una agenda real día a día; en algunas puedes hacer clic.</p>
 
 &lt;!-- ── 01 FLUJO ──────────────────────────────────────────────────────────── --&gt;
 &lt;div class=&quot;sec&quot;&gt;
-  &lt;div class=&quot;sh&quot;&gt;&lt;span class=&quot;num&quot;&gt;01&lt;/span&gt;&lt;h2&gt;El camino del paciente y el momento de decidir&lt;/h2&gt;&lt;/div&gt;
-  &lt;p class=&quot;lead&quot;&gt;Antes de tratarse, el paciente pasa por una consulta, exámenes y la preparación de su plan. El paso clave es el
-    &lt;b&gt;agendamiento&lt;/b&gt;, donde se decide su primer día. Desde ese día, el paciente vuelve al centro en las fechas que fija su
-    protocolo (por ejemplo, una vez por semana) hasta completar todas sus sesiones, y todas esas fechas quedan reservadas
-    desde el comienzo. En la animación, cada paciente que se agenda ocupa cupos en tres sillones; cuando se llenan, los pacientes urgentes que llegan después ya no alcanzan a empezar a tiempo.&lt;/p&gt;
+  &lt;div class=&quot;sh&quot;&gt;&lt;span class=&quot;num&quot;&gt;01&lt;/span&gt;&lt;h2&gt;El camino del paciente: del comité al sillón&lt;/h2&gt;&lt;/div&gt;
+  &lt;p class=&quot;lead&quot;&gt;Un equipo de especialistas, el &lt;b&gt;comité oncológico&lt;/b&gt;, define el objetivo del tratamiento: aliviar síntomas
+    (paliativo), tratar el cáncer (tratamiento primario) o preparar una cirugía. Luego el &lt;b&gt;oncólogo tratante&lt;/b&gt; elige el
+    &lt;b&gt;esquema&lt;/b&gt;, es decir, qué drogas recibirá el paciente, y el &lt;b&gt;protocolo&lt;/b&gt; ajusta la dosis de cada ciclo. Antes de cada
+    ciclo hay un &lt;b&gt;control con el oncólogo&lt;/b&gt;: sin ese control el ciclo no puede empezar, y debe empezar dentro de los 7 días
+    siguientes. Recién entonces se agendan las &lt;b&gt;sesiones&lt;/b&gt;: en sillón o, si la droga es oral, en casa. En la animación, cada
+    paciente que se agenda ocupa cupos en tres sillones; cuando se llenan, los urgentes que llegan después ya no alcanzan a
+    empezar a tiempo.&lt;/p&gt;
   &lt;div class=&quot;card&quot; style=&quot;padding:10px 12px&quot;&gt;&lt;svg viewBox=&quot;0 0 1180 330&quot; id=&quot;svFlujo&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
 &lt;/div&gt;
 
-&lt;!-- ── 02 SERVIDOR ───────────────────────────────────────────────────────── --&gt;
+
+&lt;!-- ── 02 CICLO ──────────────────────────────────────────────────────────── --&gt;
 &lt;div class=&quot;sec&quot;&gt;
-  &lt;div class=&quot;sh&quot;&gt;&lt;span class=&quot;num&quot;&gt;02&lt;/span&gt;&lt;h2&gt;Para atender a un paciente no basta el sillón: deben coincidir tres cosas&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class=&quot;sh&quot;&gt;&lt;span class=&quot;num&quot;&gt;02&lt;/span&gt;&lt;h2&gt;Un ciclo de quimioterapia, paso a paso&lt;/h2&gt;&lt;/div&gt;
+  &lt;p class=&quot;lead&quot;&gt;El tratamiento se organiza en &lt;b&gt;ciclos&lt;/b&gt;, y cada ciclo tiene sus días (por ejemplo, el día 1 y el día 8).
+    La animación muestra un ciclo con sesiones en sillón los días 1 y 8 y una droga oral que el paciente toma en casa. Primero
+    va el control con el oncólogo; después, en un plazo de hasta 7 días, empieza el ciclo. Si el médico cancela el control, el
+    ciclo completo se mueve sin romperse, el sillón queda libre para otro paciente y la farmacia recibe aviso.&lt;/p&gt;
+  &lt;div class=&quot;card&quot; style=&quot;padding:10px 12px&quot;&gt;&lt;svg viewBox=&quot;0 0 1180 300&quot; id=&quot;svCiclo&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
+  &lt;div class=&quot;g5&quot; style=&quot;margin-top:14px&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;&lt;h3 style=&quot;margin-top:0&quot;&gt;Primero el control&lt;/h3&gt;&lt;p&gt;Ningún ciclo se agenda antes de su control con el
+      oncólogo, y debe empezar dentro de los 7 días siguientes. Mientras antes, mejor.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;&lt;h3 style=&quot;margin-top:0&quot;&gt;El ciclo se mueve en bloque&lt;/h3&gt;&lt;p&gt;Los días del ciclo se cuentan desde el día 1
+      (día 1, día 8, día 15). Si cambia el inicio, todos se mueven juntos y el esquema no se rompe.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;&lt;h3 style=&quot;margin-top:0&quot;&gt;Los días orales no usan sillón&lt;/h3&gt;&lt;p&gt;Si la droga es oral, el paciente la toma
+      en casa: queda en su calendario, pero no ocupa sillón ni personal.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;&lt;h3 style=&quot;margin-top:0&quot;&gt;La droga vence&lt;/h3&gt;&lt;p&gt;La farmacia prepara las drogas el día anterior y muchas
+      pierden su efecto en 12 a 14 horas: deben usarse a más tardar la mañana siguiente.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;&lt;h3 style=&quot;margin-top:0&quot;&gt;Si cancelan el control&lt;/h3&gt;&lt;p&gt;El ciclo se mueve a la nueva fecha, el sillón se
+      libera para otro paciente y se avisa a farmacia para no preparar drogas que se perderían.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ── 03 REGLAS ─────────────────────────────────────────────────────────── --&gt;
+&lt;div class=&quot;sec&quot;&gt;
+  &lt;div class=&quot;sh&quot;&gt;&lt;span class=&quot;num&quot;&gt;03&lt;/span&gt;&lt;h2&gt;Las reglas que no se pueden romper&lt;/h2&gt;&lt;/div&gt;
+  &lt;p class=&quot;lead&quot;&gt;La agenda debe ser flexible, pero sin romper el esquema de ningún paciente. Algunas reglas son
+    &lt;b&gt;obligatorias&lt;/b&gt;: ninguna agenda puede pasarlas por alto. Otras son &lt;b&gt;objetivos&lt;/b&gt;, que se buscan lo más posible, y otras
+    son &lt;b&gt;parámetros&lt;/b&gt;, que cambian según el centro.&lt;/p&gt;
+  &lt;div class=&quot;reglas&quot;&gt;
+    &lt;div class=&quot;regla&quot;&gt;&lt;span class=&quot;tipo dura&quot;&gt;Obligatoria&lt;/span&gt;&lt;h3&gt;Del control al inicio: máximo 7 días&lt;/h3&gt;
+      &lt;p&gt;El ciclo empieza dentro de los 7 días siguientes al control. Esperar lo menos posible es además un objetivo.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;regla&quot;&gt;&lt;span class=&quot;tipo dura&quot;&gt;Obligatoria&lt;/span&gt;&lt;h3&gt;Primero el control&lt;/h3&gt;
+      &lt;p&gt;Ningún ciclo se agenda antes de que exista su control con el oncólogo.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;regla&quot;&gt;&lt;span class=&quot;tipo dura&quot;&gt;Obligatoria&lt;/span&gt;&lt;h3&gt;El esquema no se rompe&lt;/h3&gt;
+      &lt;p&gt;Los días de un ciclo mantienen su orden y su separación. No se rompe el esquema para acomodar la agenda.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;regla&quot;&gt;&lt;span class=&quot;tipo dura&quot;&gt;Obligatoria&lt;/span&gt;&lt;h3&gt;La droga tiene vida útil&lt;/h3&gt;
+      &lt;p&gt;Lo que se prepara el día anterior se administra a más tardar la mañana siguiente (12 a 14 horas, según la droga).&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;regla&quot;&gt;&lt;span class=&quot;tipo dura&quot;&gt;Obligatoria&lt;/span&gt;&lt;h3&gt;Sillones y personal por sala&lt;/h3&gt;
+      &lt;p&gt;Depende de cada centro. En Incancer hay 2 salas: 7 sillones con 1 enfermera y 1 TENS, y 12 sillones con 2 enfermeras y 1 TENS.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;regla&quot;&gt;&lt;span class=&quot;tipo par&quot;&gt;Parámetro&lt;/span&gt;&lt;h3&gt;Tiempo en el sillón&lt;/h3&gt;
+      &lt;p&gt;Depende del esquema y de la infraestructura del centro, así que debe poder configurarse.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;regla&quot;&gt;&lt;span class=&quot;tipo dura&quot;&gt;Obligatoria&lt;/span&gt; &lt;span class=&quot;tipo par&quot;&gt;Parámetro&lt;/span&gt;&lt;h3&gt;Cuidados del paciente&lt;/h3&gt;
+      &lt;p&gt;Comorbilidades y precauciones con los medicamentos que recibe.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;regla&quot;&gt;&lt;span class=&quot;tipo obj&quot;&gt;Objetivo&lt;/span&gt;&lt;h3&gt;Una agenda con holgura&lt;/h3&gt;
+      &lt;p&gt;Dejar margen para absorber cambios sin afectar a los pacientes que ya están en tratamiento.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card&quot; style=&quot;margin-top:14px;padding:10px 14px&quot;&gt;&lt;svg viewBox=&quot;0 0 1150 200&quot; id=&quot;svSalas&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
+  &lt;p class=&quot;leer&quot;&gt;&lt;b&gt;Cómo leer el esquema:&lt;/b&gt; cada cuadrado es un sillón, lleno cuando hay un paciente. Cada sala tiene su propio
+    personal. Por eso la capacidad real depende de las personas, no solo de los sillones: en la sala 1, cada enfermera tiene a cargo
+    7 sillones; en la sala 2, 6.&lt;/p&gt;
+  &lt;span class=&quot;fuente&quot;&gt;Restricciones y capacidad de salas: reunión con el equipo clínico (noviembre de 2026)&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- ── 04 SERVIDOR ───────────────────────────────────────────────────────── --&gt;
+&lt;div class=&quot;sec&quot;&gt;
+  &lt;div class=&quot;sh&quot;&gt;&lt;span class=&quot;num&quot;&gt;04&lt;/span&gt;&lt;h2&gt;Para atender a un paciente no basta el sillón: deben coincidir tres cosas&lt;/h2&gt;&lt;/div&gt;
   &lt;p class=&quot;lead&quot;&gt;Esta tesis une dos estudios. El primero (Pham et al., 2023) creó un método para decidir el día de inicio a
     medida que llegan los pacientes, pero en radioterapia y mirando un solo recurso: la máquina. El segundo (Karakaya, Gul y
     Çelik, 2023), hecho en quimioterapia, muestra que una sesión ocurre únicamente si en ese turno coinciden tres cosas: un
     &lt;b&gt;sillón&lt;/b&gt; libre, un &lt;b&gt;enfermero o enfermera&lt;/b&gt; disponible y que su &lt;b&gt;carga de trabajo&lt;/b&gt; no se pase del límite.
     La tesis toma el método del primero y lo aplica a los tres recursos del segundo: el sillón ocupa el lugar de la máquina.
     Así, en cada turno se atiende solo a tantos pacientes como permita &lt;b&gt;lo que se acabe primero&lt;/b&gt;: si hay sillones libres
-    pero falta enfermería, manda la enfermería.&lt;/p&gt;
+    pero falta enfermería, manda la enfermería. En un centro real, además, los sillones están repartidos en salas y cada sala
+    tiene su propio personal: enfermeras y técnicos en enfermería (TENS).&lt;/p&gt;
   &lt;div class=&quot;card&quot; style=&quot;display:grid;grid-template-columns:380px 1fr;gap:10px;padding:10px 14px&quot;&gt;
     &lt;svg viewBox=&quot;0 0 380 330&quot; id=&quot;svVenn&quot;&gt;&lt;/svg&gt;
     &lt;svg viewBox=&quot;0 0 740 330&quot; id=&quot;svTira&quot;&gt;&lt;/svg&gt;
@@ -158,7 +234,7 @@ cómo cambia una agenda real día a día; en algunas puedes hacer clic.</p>
 
 &lt;!-- ── 03 CONFLICTOS ─────────────────────────────────────────────────────── --&gt;
 &lt;div class=&quot;sec&quot;&gt;
-  &lt;div class=&quot;sh&quot;&gt;&lt;span class=&quot;num&quot;&gt;03&lt;/span&gt;&lt;h2&gt;Cómo se estorban estos tres recursos&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class=&quot;sh&quot;&gt;&lt;span class=&quot;num&quot;&gt;05&lt;/span&gt;&lt;h2&gt;Cómo se estorban estos tres recursos&lt;/h2&gt;&lt;/div&gt;
   &lt;p class=&quot;lead&quot;&gt;Cada par de recursos choca de una manera distinta. Mejorar solo uno no arregla el problema del otro.&lt;/p&gt;
   &lt;div class=&quot;g3&quot;&gt;
     &lt;div class=&quot;card&quot;&gt;&lt;svg viewBox=&quot;0 0 340 170&quot; id=&quot;svC1&quot;&gt;&lt;/svg&gt;
@@ -182,7 +258,7 @@ cómo cambia una agenda real día a día; en algunas puedes hacer clic.</p>
 
 &lt;!-- ── 04 TRADE-OFFS ─────────────────────────────────────────────────────── --&gt;
 &lt;div class=&quot;sec to&quot;&gt;
-  &lt;div class=&quot;sh&quot;&gt;&lt;span class=&quot;num&quot;&gt;04&lt;/span&gt;&lt;h2&gt;Lo que se gana en un lado se pierde en otro&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class=&quot;sh&quot;&gt;&lt;span class=&quot;num&quot;&gt;06&lt;/span&gt;&lt;h2&gt;Lo que se gana en un lado se pierde en otro&lt;/h2&gt;&lt;/div&gt;
   &lt;p class=&quot;lead&quot; style=&quot;color:#5B4A1F&quot;&gt;Cualquier forma de agendar elige, a propósito o no, qué cosa sacrificar. Los dos estudios base miden estos
     equilibrios, que en inglés se llaman &lt;i&gt;trade-offs&lt;/i&gt;.&lt;/p&gt;
 
@@ -240,7 +316,7 @@ cómo cambia una agenda real día a día; en algunas puedes hacer clic.</p>
 
 &lt;!-- ── 05 SOLUCION ───────────────────────────────────────────────────────── --&gt;
 &lt;div class=&quot;sec sol&quot;&gt;
-  &lt;div class=&quot;sh&quot;&gt;&lt;span class=&quot;num&quot;&gt;05&lt;/span&gt;&lt;h2&gt;La propuesta de esta tesis&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class=&quot;sh&quot;&gt;&lt;span class=&quot;num&quot;&gt;07&lt;/span&gt;&lt;h2&gt;La propuesta de esta tesis&lt;/h2&gt;&lt;/div&gt;
   &lt;p class=&quot;lead&quot; style=&quot;color:#1E4634&quot;&gt;La tesis divide el problema en dos momentos. Primero, &lt;b&gt;aprender&lt;/b&gt;: en el computador se simulan
     muchos casos en los que, a diferencia de la realidad, ya se sabe qué pacientes van a llegar. Para cada caso se calcula la
     mejor agenda posible y se anota cuántos días convenía hacer esperar a cada paciente programado. Con esos ejemplos se entrena
@@ -272,16 +348,36 @@ cómo cambia una agenda real día a día; en algunas puedes hacer clic.</p>
   &lt;p style=&quot;margin:12px 0 0;font-size:13px;color:#1E4634&quot;&gt;↓ Más abajo, una animación muestra cómo funciona el programa paso a paso.&lt;/p&gt;
 &lt;/div&gt;
 
+&lt;!-- ── 08 AJUSTES DEL MODELO ─────────────────────────────────────────────── --&gt;
+&lt;div class=&quot;sec ajus&quot;&gt;
+  &lt;div class=&quot;sh&quot;&gt;&lt;span class=&quot;num&quot;&gt;08&lt;/span&gt;&lt;h2&gt;Cómo se está ajustando el modelo&lt;/h2&gt;&lt;/div&gt;
+  &lt;p class=&quot;lead&quot;&gt;En una reunión con el equipo clínico se definieron diez ajustes para que el modelo se parezca más a la operación
+    real de un centro de quimioterapia. Algunos ya están en el prototipo y otros vienen a continuación.&lt;/p&gt;
+  &lt;div class=&quot;leyest&quot;&gt;&lt;span&gt;&lt;span class=&quot;est si&quot;&gt;Incorporado&lt;/span&gt; ya está en el prototipo&lt;/span&gt;
+    &lt;span&gt;&lt;span class=&quot;est parte&quot;&gt;En parte&lt;/span&gt; está, pero le falta algo&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;est prox&quot;&gt;Próximo&lt;/span&gt; por incorporar&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;dirs&quot;&gt;&lt;div class=&quot;dir&quot;&gt;&lt;span class=&quot;dn&quot;&gt;D1&lt;/span&gt;&lt;div&gt;&lt;h3&gt;Anclar cada ciclo a su control&lt;/h3&gt;&lt;p&gt;El inicio de cada ciclo se busca entre la fecha del control y 7 días después, y esperar dentro de esa ventana tiene un costo.&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;est prox&quot;&gt;Próximo&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;dir&quot;&gt;&lt;span class=&quot;dn&quot;&gt;D2&lt;/span&gt;&lt;div&gt;&lt;h3&gt;Ciclos que se mueven en bloque&lt;/h3&gt;&lt;p&gt;Los días de un ciclo se guardan como distancias al día 1 (día 1, día 8, día 15). Si cambia el inicio, todo el ciclo se desplaza junto. &lt;i&gt;El prototipo ya agenda cada protocolo así.&lt;/i&gt;&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;est si&quot;&gt;Incorporado&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;dir&quot;&gt;&lt;span class=&quot;dn&quot;&gt;D3&lt;/span&gt;&lt;div&gt;&lt;h3&gt;Catálogo de esquemas&lt;/h3&gt;&lt;p&gt;Un catálogo de órdenes médicas con número de ciclos, días por ciclo, drogas, vía (oral o sillón) y tiempo en sillón. El protocolo de cada paciente ajusta la plantilla. &lt;i&gt;Hay un catálogo de 10 esquemas; faltan las drogas y la vía.&lt;/i&gt;&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;est parte&quot;&gt;En parte&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;dir&quot;&gt;&lt;span class=&quot;dn&quot;&gt;D4&lt;/span&gt;&lt;div&gt;&lt;h3&gt;Días orales fuera del sillón&lt;/h3&gt;&lt;p&gt;Las sesiones con drogas solo orales quedan en el calendario del paciente, pero no ocupan sillón ni personal.&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;est prox&quot;&gt;Próximo&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;dir&quot;&gt;&lt;span class=&quot;dn&quot;&gt;D5&lt;/span&gt;&lt;div&gt;&lt;h3&gt;Capacidad por sala y personal&lt;/h3&gt;&lt;p&gt;Salas, sillones por sala, enfermeras y TENS, y tiempo por esquema, configurables en cada centro. &lt;i&gt;Ya considera sillones y enfermería; faltan las salas y los TENS.&lt;/i&gt;&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;est parte&quot;&gt;En parte&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;dir&quot;&gt;&lt;span class=&quot;dn&quot;&gt;D6&lt;/span&gt;&lt;div&gt;&lt;h3&gt;Coordinación con farmacia&lt;/h3&gt;&lt;p&gt;Preparar cada droga antes de su sesión y administrarla dentro de su vida útil (12 a 14 horas), aunque se prepare en otra institución.&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;est prox&quot;&gt;Próximo&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;dir&quot;&gt;&lt;span class=&quot;dn&quot;&gt;D7&lt;/span&gt;&lt;div&gt;&lt;h3&gt;Reagendar ante cancelaciones&lt;/h3&gt;&lt;p&gt;Si cancelan un control, mover el ciclo a la nueva fecha, liberar el sillón para otro paciente y avisar a farmacia. &lt;i&gt;El prototipo ya reagenda y reacomoda cuando el usuario lo pide; falta hacerlo automático.&lt;/i&gt;&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;est parte&quot;&gt;En parte&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;dir&quot;&gt;&lt;span class=&quot;dn&quot;&gt;D8&lt;/span&gt;&lt;div&gt;&lt;h3&gt;Holgura como objetivo&lt;/h3&gt;&lt;p&gt;Reservar capacidad o castigar las agendas saturadas, siempre sin afectar a quienes ya están en tratamiento. &lt;i&gt;Hoy se reserva una parte de la agenda para urgentes.&lt;/i&gt;&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;est parte&quot;&gt;En parte&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;dir&quot;&gt;&lt;span class=&quot;dn&quot;&gt;D9&lt;/span&gt;&lt;div&gt;&lt;h3&gt;Cuidados de cada paciente&lt;/h3&gt;&lt;p&gt;Registrar comorbilidades y precauciones que limiten horarios, duración o la combinación de drogas.&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;est prox&quot;&gt;Próximo&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;dir&quot;&gt;&lt;span class=&quot;dn&quot;&gt;D10&lt;/span&gt;&lt;div&gt;&lt;h3&gt;Conexión con fichas clínicas&lt;/h3&gt;&lt;p&gt;Intercambiar esquemas, ciclos y administraciones con otros sistemas usando el estándar internacional FHIR (guía mCODE).&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;est prox&quot;&gt;Próximo&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;h3 style=&quot;margin:18px 0 0;color:var(--navy);font-size:15px&quot;&gt;Lo que falta averiguar&lt;/h3&gt;
+  &lt;ul class=&quot;pend&quot;&gt;
+    &lt;li&gt;Los esquemas más frecuentes y cuánto tiempo de sillón usa cada uno en cada centro.&lt;/li&gt;
+    &lt;li&gt;La vida útil de cada droga (el rango de 12 a 14 horas es solo una referencia).&lt;/li&gt;
+    &lt;li&gt;Los tiempos y horarios de coordinación con la farmacia externa.&lt;/li&gt;
+    &lt;li&gt;Ajustes de dosis o pausas que se puedan asignar a ciclos específicos.&lt;/li&gt;
+    &lt;li&gt;Criterios de prioridad entre pacientes, por ejemplo según el objetivo que define el comité.&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+
 &lt;div class=&quot;refs&quot;&gt;
   Pham, T.-S., Legrain, A., De Causmaecker, P. y Rousseau, L.-M. (2023). &lt;i&gt;A prediction-based approach for online dynamic appointment
   scheduling: a case study in radiotherapy treatment.&lt;/i&gt; INFORMS Journal on Computing (manuscrito). ·
   Karakaya, S., Gul, S. y Çelik, M. (2023). &lt;i&gt;Stochastic scheduling of chemotherapy appointments considering patient acuity levels.&lt;/i&gt;
-  European Journal of Operational Research, 305, 902–916.
+  European Journal of Operational Research, 305, 902–916. ·
+  eviQ: esquema colorrectal adyuvante FOLFOX6 modificado (eviq.org.au/medical-oncology/colorectal/adjuvant-and-neoadjuvant/637). ·
+  HL7 FHIR mCODE, grupo Treatment (build.fhir.org/ig/HL7/fhir-mCODE-ig/group-treatment.html).
 &lt;/div&gt;
 &lt;/div&gt;
 
 &lt;script&gt;
-const D = {&quot;colores&quot;: {&quot;P1&quot;: &quot;#E63946&quot;, &quot;P2&quot;: &quot;#E08C56&quot;, &quot;P3&quot;: &quot;#2F6E9E&quot;, &quot;P4&quot;: &quot;#6C5DD3&quot;}, &quot;mezcla&quot;: [3.0, 32.0, 40.0, 25.0], &quot;nombres&quot;: {&quot;P1&quot;: &quot;Urgencia inmediata&quot;, &quot;P2&quot;: &quot;Urgente&quot;, &quot;P3&quot;: &quot;Estándar&quot;, &quot;P4&quot;: &quot;Menor urgencia&quot;}, &quot;plazos&quot;: {&quot;P1&quot;: 1, &quot;P2&quot;: 5, &quot;P3&quot;: 20, &quot;P4&quot;: 30}, &quot;m&quot;: 14.0};
+const D = {&quot;colores&quot;: {&quot;P1&quot;: &quot;#E63946&quot;, &quot;P2&quot;: &quot;#E08C56&quot;, &quot;P3&quot;: &quot;#2F6E9E&quot;, &quot;P4&quot;: &quot;#6C5DD3&quot;}, &quot;mezcla&quot;: [5.0, 15.0, 50.0, 30.0], &quot;nombres&quot;: {&quot;P1&quot;: &quot;Urgente&quot;, &quot;P2&quot;: &quot;Prioritario (GES linfoma)&quot;, &quot;P3&quot;: &quot;Estándar (GES 30 días)&quot;, &quot;P4&quot;: &quot;Programable (sin GES)&quot;}, &quot;plazos&quot;: {&quot;P1&quot;: 5, &quot;P2&quot;: 10, &quot;P3&quot;: 30, &quot;P4&quot;: 45}, &quot;m&quot;: 6.0};
 const NS = &#x27;http://www.w3.org/2000/svg&#x27;;
 const $ = id =&gt; document.getElementById(id);
 const el = (tag, a, p) =&gt; { const e = document.createElementNS(NS, tag);
@@ -296,7 +392,7 @@ const rnd = () =&gt; { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ se
 const pick = (vals, probs) =&gt; { let u = rnd(), a = 0; for (let i = 0; i &lt; vals.length; i++) { a += probs[i]; if (u &lt; a) return vals[i]; }
   return vals[vals.length - 1]; };
 const CATS = [&#x27;P1&#x27;, &#x27;P2&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;], COL = D.colores, MEZ = D.mezcla.map(v =&gt; v / 100);
-const PLAZO = {P1: 1, P2: 3, P3: 14, P4: 21}, LISTO = {P1: [0, 0], P2: [0, 2], P3: [5, 7], P4: [5, 7]};
+const PLAZO = {P1: 3, P2: 7, P3: 21, P4: 32}, LISTO = {P1: [0, 1], P2: [1, 3], P3: [3, 7], P4: [3, 7]};
 const LIN = &#x27;#0F766E&#x27;, PER = &#x27;#A16207&#x27;, AGU = &#x27;#C0266D&#x27;, AMB = &#x27;#B98500&#x27;, RED = &#x27;#E63946&#x27;, OK = &#x27;#2E9E6B&#x27;, GRIS = &#x27;#CBD5E1&#x27;;
 const anims = [];
 
@@ -349,14 +445,15 @@ $(&#x27;chipsCat&#x27;).innerHTML = CATS.map(c =&gt; `&lt;span class=&quot;chip&
 // ══ 01 FLUJO: recorrido clinico + agenda de 3 linacs que se llena ════════════════════════════
 (function () {
   const sv = $(&#x27;svFlujo&#x27;), YN = 46;
-  const nodos = [[95, &#x27;Consulta&#x27;, &#x27;se define la urgencia&#x27;], [285, &#x27;Exámenes&#x27;, &#x27;sangre e imágenes&#x27;],
-    [475, &#x27;Plan de tratamiento&#x27;, &#x27;protocolo y n.º de sesiones&#x27;], [690, &#x27;Agendamiento&#x27;, &#x27;fecha fijada al llegar&#x27;],
-    [905, &#x27;Tratamiento&#x27;, &#x27;sesiones en fechas fijas&#x27;], [1090, &#x27;Seguimiento&#x27;, &#x27;&#x27;]];
+  const nodos = [[72, &#x27;Comité&#x27;, &#x27;objetivo del tratamiento&#x27;], [216, &#x27;Oncólogo&#x27;, &#x27;asigna el esquema&#x27;],
+    [360, &#x27;Protocolo&#x27;, &#x27;ajusta cada ciclo&#x27;], [512, &#x27;Control pre-ciclo&#x27;, &#x27;habilita el ciclo&#x27;],
+    [690, &#x27;Agendamiento&#x27;, &#x27;máx. 7 días tras el control&#x27;], [868, &#x27;Sesiones&#x27;, &#x27;sillón, farmacia u oral&#x27;],
+    [1052, &#x27;Siguiente ciclo&#x27;, &#x27;nuevo control&#x27;]];
   el(&#x27;line&#x27;, {x1: 10, y1: YN, x2: 1170, y2: YN, stroke: &#x27;#B7CCE0&#x27;, &#x27;stroke-width&#x27;: 2.5, class: &#x27;fl&#x27;}, sv);
   const gT = el(&#x27;g&#x27;, {}, sv), gN = el(&#x27;g&#x27;, {}, sv);
   let nAg;
   for (const [x, t1, t2] of nodos) {
-    const ag = t1 === &#x27;Agendamiento&#x27;, w = ag || t1.length &gt; 20 ? 176 : 150, g = el(&#x27;g&#x27;, {}, gN);
+    const ag = t1 === &#x27;Agendamiento&#x27;, w = ag ? 172 : 136, g = el(&#x27;g&#x27;, {}, gN);
     const r = el(&#x27;rect&#x27;, {x: x - w / 2, y: YN - 26, width: w, height: 52, rx: 12, fill: ag ? &#x27;#FFF8E1&#x27; : &#x27;#fff&#x27;,
       stroke: ag ? &#x27;#E0A800&#x27; : &#x27;#C9D8E7&#x27;, &#x27;stroke-width&#x27;: ag ? 2.5 : 1.5}, g);
     txt(g, x, YN - 3, t1, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 13, &#x27;font-weight&#x27;: 700, fill: ag ? &#x27;#7A5200&#x27; : &#x27;#1F2D3D&#x27;});
@@ -446,7 +543,7 @@ $(&#x27;chipsCat&#x27;).innerHTML = CATS.map(c =&gt; `&lt;span class=&quot;chip&
   txt(tv, 0, 14, &#x27;Un sillón durante 12 días hábiles · turnos de mañana y tarde&#x27;, {class: &#x27;lblb&#x27;});
   const filas = [[&#x27;lin&#x27;, &#x27;① Sillón&#x27;, LIN], [&#x27;per&#x27;, &#x27;② Enfermería&#x27;, PER], [&#x27;agu&#x27;, &#x27;③ Carga&#x27;, AGU], [&#x27;ef&#x27;, &#x27;¿Se puede atender?&#x27;, &#x27;#1D3557&#x27;]];
   for (const [k, n, col] of filas) txt(tv, 0, Yr[k] + (k === &#x27;agu&#x27; ? HA / 2 : H / 2) + 4, n, {&#x27;font-size&#x27;: 12, &#x27;font-weight&#x27;: 700, fill: col});
-  const yM = Yr.agu + HA - HA * M / 20;
+  const MAXC = M * 20 / 14, yM = Yr.agu + HA - HA * M / MAXC;
   const celdas = [];
   const gC = el(&#x27;g&#x27;, {}, tv);
   for (let i = 0; i &lt; NS; i++) {
@@ -474,13 +571,13 @@ $(&#x27;chipsCat&#x27;).innerHTML = CATS.map(c =&gt; `&lt;span class=&quot;chip&
     for (let i = 0; i &lt; NS; i++) {
       const d = Math.floor(i / 2);
       const lin = !(d === mant &amp;&amp; rnd() &lt; .9) &amp;&amp; rnd() &gt; .03, per = rnd() &gt; .14;
-      const carga = clamp(Math.round(9 + rnd() * 5 + (rnd() &lt; .25 ? 4 + rnd() * 4 : 0)), 3, 20);
+      const carga = clamp(Math.round((9 + rnd() * 5 + (rnd() &lt; .25 ? 4 + rnd() * 4 : 0)) * M / 14), 1, Math.floor(MAXC));
       datos.push({lin, per, carga});
     }
     datos.forEach((v, i) =&gt; { const c = celdas[i];
       c.lin.setAttribute(&#x27;fill&#x27;, v.lin ? LIN : &#x27;#E2E8F0&#x27;); c.lin.setAttribute(&#x27;opacity&#x27;, v.lin ? .85 : 1);
       c.per.setAttribute(&#x27;fill&#x27;, v.per ? PER : &#x27;#FDE2E4&#x27;); c.per.setAttribute(&#x27;opacity&#x27;, v.per ? .85 : 1);
-      const h = HA * v.carga / 20; c.agu.setAttribute(&#x27;y&#x27;, Yr.agu + HA - h); c.agu.setAttribute(&#x27;height&#x27;, h);
+      const h = HA * v.carga / MAXC; c.agu.setAttribute(&#x27;y&#x27;, Yr.agu + HA - h); c.agu.setAttribute(&#x27;height&#x27;, h);
       c.agu.setAttribute(&#x27;fill&#x27;, v.carga &gt; M ? RED : AGU); c.agu.setAttribute(&#x27;opacity&#x27;, v.carga &gt; M ? .9 : .55);
       const usa = v.lin &amp;&amp; v.per, col = !usa ? &#x27;#94A3B8&#x27; : v.carga &gt; M ? AMB : OK;
       c.ef.setAttribute(&#x27;fill&#x27;, col); c.efT.textContent = !usa ? &#x27;✗&#x27; : v.carga &gt; M ? &#x27;!&#x27; : &#x27;✓&#x27;; });
@@ -497,7 +594,7 @@ $(&#x27;chipsCat&#x27;).innerHTML = CATS.map(c =&gt; `&lt;span class=&quot;chip&
       o.c.setAttribute(&#x27;stroke&#x27;, ok ? o.col : (k === 2 ? RED : &#x27;#94A3B8&#x27;)); o.c.setAttribute(&#x27;stroke-dasharray&#x27;, ok ? &#x27;&#x27; : &#x27;6 5&#x27;); });
     sub[0].textContent = v.lin ? &#x27;disponible&#x27; : &#x27;fuera de servicio&#x27;;
     sub[1].textContent = v.per ? &#x27;presente&#x27; : &#x27;falta enfermero/a&#x27;;
-    sub[2].textContent = `carga ${v.carga} de ${M} puntos`;
+    sub[2].textContent = `carga ${v.carga} de ${M} puntos por enfermera/o`;
     const usa = v.lin &amp;&amp; v.per, col = !usa ? &#x27;#94A3B8&#x27; : v.carga &gt; M ? AMB : OK;
     ctr.setAttribute(&#x27;fill&#x27;, col); ctrT.textContent = !usa ? &#x27;✗&#x27; : v.carga &gt; M ? &#x27;!&#x27; : &#x27;✓&#x27;;
     est.setAttribute(&#x27;fill&#x27;, col === &#x27;#94A3B8&#x27; ? &#x27;#64748B&#x27; : col);
@@ -736,6 +833,109 @@ $(&#x27;chipsCat&#x27;).innerHTML = CATS.map(c =&gt; `&lt;span class=&quot;chip&
   });
 })();
 
+// ══ 02 CICLO: control pre-ciclo, ventana de 7 dias, ciclo en bloque, oral y farmacia ═══════════
+(function () {
+  const sv = $(&#x27;svCiclo&#x27;), X0 = 176, DW = 45, ND = 22, cx = d =&gt; X0 + d * DW + DW / 2;
+  const Y = {onc: 62, far: 118, sil: 172, oral: 226}, SIL = [0, 5], ORAL = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const fondo = el(&#x27;g&#x27;, {}, sv);
+  for (let d = 0; d &lt; ND; d++) {
+    el(&#x27;rect&#x27;, {x: X0 + d * DW + 1, y: 32, width: DW - 2, height: 218, rx: 4, fill: &#x27;#F7FAFD&#x27;}, fondo);
+    txt(fondo, cx(d), 24, `día ${d + 1}`, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, class: &#x27;lbl&#x27;});
+  }
+  [[&#x27;Oncólogo&#x27;, &#x27;control pre-ciclo&#x27;, Y.onc], [&#x27;Farmacia&#x27;, &#x27;prepara la droga&#x27;, Y.far], [&#x27;Sillón&#x27;, &#x27;sesión en el centro&#x27;, Y.sil],
+   [&#x27;En casa&#x27;, &#x27;droga oral&#x27;, Y.oral]].forEach(([a, b, y]) =&gt; {
+    txt(sv, 0, y - 2, a, {&#x27;font-size&#x27;: 13, &#x27;font-weight&#x27;: 700, fill: &#x27;#1F2D3D&#x27;}); txt(sv, 0, y + 13, b, {class: &#x27;lbl&#x27;}); });
+  const ven = el(&#x27;rect&#x27;, {y: 34, height: 214, rx: 8, fill: &#x27;#FFE7A3&#x27;, opacity: .45}, sv);
+  const venT = txt(sv, 0, 245, &#x27;ventana para iniciar el ciclo: hasta 7 días tras el control&#x27;, {&#x27;font-size&#x27;: 11, &#x27;font-weight&#x27;: 700, fill: &#x27;#7A5200&#x27;});
+  // Bloque del ciclo (se dibuja relativo al dia 0 y se traslada al dia de inicio)
+  function bloque(fantasma) {
+    const g = el(&#x27;g&#x27;, {}, sv);
+    SIL.forEach((r, j) =&gt; {
+      el(&#x27;rect&#x27;, {x: X0 + (r - .35) * DW + 6, y: Y.far - 8, width: DW * .55, height: 14, rx: 4,
+        fill: fantasma ? &#x27;none&#x27; : &#x27;#F5C451&#x27;, stroke: fantasma ? &#x27;#B98500&#x27; : &#x27;none&#x27;, &#x27;stroke-dasharray&#x27;: fantasma ? &#x27;4 3&#x27; : &#x27;&#x27;}, g);
+      el(&#x27;rect&#x27;, {x: X0 + r * DW + 4, y: Y.sil - 14, width: DW - 8, height: 28, rx: 6,
+        fill: fantasma ? &#x27;none&#x27; : COL.P3, stroke: fantasma ? &#x27;#94A3B8&#x27; : &#x27;none&#x27;, &#x27;stroke-dasharray&#x27;: fantasma ? &#x27;4 3&#x27; : &#x27;&#x27;}, g);
+      txt(g, cx(r), Y.sil + 4, `D${r === 0 ? 1 : 8}`, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 11, &#x27;font-weight&#x27;: 700, fill: fantasma ? &#x27;#94A3B8&#x27; : &#x27;#fff&#x27;});
+    });
+    ORAL.forEach(r =&gt; el(&#x27;rect&#x27;, {x: cx(r) - 9, y: Y.oral - 5, width: 18, height: 10, rx: 5, fill: fantasma ? &#x27;none&#x27; : &#x27;#fff&#x27;,
+      stroke: fantasma ? &#x27;#CBD5E1&#x27; : &#x27;#6C5DD3&#x27;, &#x27;stroke-width&#x27;: 1.6, &#x27;stroke-dasharray&#x27;: fantasma ? &#x27;3 3&#x27; : &#x27;&#x27;}, g));
+    return g;
+  }
+  const viejo = bloque(true), ciclo = bloque(false);
+  const libre = txt(sv, 0, Y.sil + 30, &#x27;sillón liberado&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 11, &#x27;font-weight&#x27;: 700, fill: &#x27;#64748B&#x27;});
+  const avisoF = txt(sv, 0, Y.far + 22, &#x27;✕ aviso: no preparar&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 11, &#x27;font-weight&#x27;: 700, fill: RED});
+  const etqF = txt(sv, 0, Y.far + 22, &#x27;se prepara la noche anterior · vence en 12–14 h&#x27;, {&#x27;font-size&#x27;: 10.5, fill: &#x27;#7A5200&#x27;});
+  const etqO = txt(sv, 0, Y.oral + 22, &#x27;días orales: no ocupan sillón&#x27;, {&#x27;font-size&#x27;: 10.5, fill: &#x27;#6C5DD3&#x27;});
+  // Control con el oncologo
+  const ctl = el(&#x27;g&#x27;, {}, sv), ctlC = el(&#x27;circle&#x27;, {r: 13}, ctl);
+  const ctlX = txt(ctl, 0, 5, &#x27;C&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 12, &#x27;font-weight&#x27;: 800, fill: &#x27;#fff&#x27;});
+  const ctlT = txt(sv, 0, Y.onc + 30, &#x27;&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 11, &#x27;font-weight&#x27;: 700});
+  const espera = txt(sv, 0, Y.onc + 4, &#x27;&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 11.5, &#x27;font-weight&#x27;: 700, fill: &#x27;#1F7A50&#x27;});
+  const flecha = el(&#x27;line&#x27;, {y1: Y.onc, y2: Y.onc, stroke: &#x27;#2E9E6B&#x27;, &#x27;stroke-width&#x27;: 2, &#x27;stroke-dasharray&#x27;: &#x27;4 3&#x27;}, sv);
+  const msg = txt(sv, 590, 282, &#x27;&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 13, &#x27;font-weight&#x27;: 700, fill: &#x27;#1D3557&#x27;});
+  const C0 = 1, S0 = 3, C1 = 6, S1 = 8, T = 14;
+  anims.push(t =&gt; {
+    const k = t % T;
+    const c = k &lt; 5.2 ? C0 : k &lt; 6.2 ? lerp(C0, C1, ease((k - 5.2) / 1)) : C1;
+    const s = k &lt; 6.4 ? S0 : k &lt; 7.8 ? lerp(S0, S1, ease((k - 6.4) / 1.4)) : S1;
+    const cancelado = k &gt;= 4.2 &amp;&amp; k &lt; 6.2;
+    ctl.setAttribute(&#x27;transform&#x27;, `translate(${cx(c)},${Y.onc})`);
+    ctlC.setAttribute(&#x27;fill&#x27;, cancelado ? RED : &#x27;#1D3557&#x27;); ctlX.textContent = cancelado ? &#x27;✕&#x27; : &#x27;C&#x27;;
+    ctlT.setAttribute(&#x27;x&#x27;, cx(c)); ctlT.setAttribute(&#x27;fill&#x27;, cancelado ? RED : &#x27;#1D3557&#x27;);
+    ctlT.textContent = cancelado ? &#x27;control cancelado&#x27; : k &gt;= 6.2 ? &#x27;nuevo control&#x27; : &#x27;control&#x27;;
+    ven.setAttribute(&#x27;x&#x27;, X0 + c * DW + 2); ven.setAttribute(&#x27;width&#x27;, 8 * DW - 4); venT.setAttribute(&#x27;x&#x27;, X0 + c * DW + 8);
+    ciclo.setAttribute(&#x27;transform&#x27;, `translate(${(s) * DW},0)`);
+    viejo.setAttribute(&#x27;transform&#x27;, `translate(${S0 * DW},0)`);
+    const moviendo = k &gt;= 6.4;
+    viejo.style.opacity = moviendo ? clamp((k - 6.4) * 2, 0, 1) : 0;
+    libre.setAttribute(&#x27;x&#x27;, cx(S0)); libre.style.opacity = k &gt;= 7.8 ? 1 : 0;
+    avisoF.setAttribute(&#x27;x&#x27;, cx(S0)); avisoF.style.opacity = k &gt;= 7.8 ? 1 : 0;
+    etqF.setAttribute(&#x27;x&#x27;, X0 + (s + 1) * DW + 4); etqO.setAttribute(&#x27;x&#x27;, X0 + (s + 10) * DW + 6);
+    const quieto = k &lt; 4.2 || k &gt;= 7.8;
+    flecha.setAttribute(&#x27;x1&#x27;, cx(c) + 15); flecha.setAttribute(&#x27;x2&#x27;, cx(s) - 4); flecha.style.opacity = quieto ? 1 : 0;
+    espera.setAttribute(&#x27;x&#x27;, (cx(c) + cx(s)) / 2); espera.textContent = quieto ? `espera ${Math.round(s - c)} días` : &#x27;&#x27;;
+    espera.setAttribute(&#x27;y&#x27;, Y.onc - 8);
+    msg.textContent = k &lt; 4.2 ? &#x27;1 · El control con el oncólogo habilita el ciclo, que empieza dentro de los 7 días siguientes (mejor antes).&#x27;
+      : k &lt; 6.2 ? &#x27;2 · El médico cancela el control y lo reprograma para el día 7.&#x27;
+      : k &lt; 7.8 ? &#x27;3 · El ciclo completo se mueve en bloque: el día 1, el día 8 y los días orales mantienen su separación.&#x27;
+      : &#x27;4 · El sillón queda libre para otro paciente y la farmacia recibe aviso para no preparar drogas que se perderían.&#x27;;
+  });
+})();
+
+// ══ 03 SALAS: capacidad por sala y personal (ejemplo de Incancer) ═══════════════════════════════
+(function () {
+  const sv = $(&#x27;svSalas&#x27;), salas = [{x: 0, w: 480, n: 7, cols: 7, enf: 1, tens: 1, nom: &#x27;Sala 1&#x27;},
+                                     {x: 505, w: 645, n: 12, cols: 6, enf: 2, tens: 1, nom: &#x27;Sala 2&#x27;}];
+  const sillones = [];
+  const persona = (g, x, y, col, etq) =&gt; { el(&#x27;circle&#x27;, {cx: x, cy: y - 7, r: 6, fill: col}, g);
+    el(&#x27;path&#x27;, {d: `M${x - 9},${y + 12} Q${x - 9},${y} ${x},${y} Q${x + 9},${y} ${x + 9},${y + 12} Z`, fill: col}, g);
+    txt(g, x, y + 26, etq, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 10.5, fill: &#x27;#475569&#x27;}); };
+  for (const s of salas) {
+    const g = el(&#x27;g&#x27;, {}, sv);
+    el(&#x27;rect&#x27;, {x: s.x, y: 6, width: s.w, height: 186, rx: 14, fill: &#x27;#F7FAFD&#x27;, stroke: &#x27;#D9E4EF&#x27;}, g);
+    txt(g, s.x + 16, 30, `${s.nom} · ${s.n} sillones`, {&#x27;font-size&#x27;: 14, &#x27;font-weight&#x27;: 700, fill: &#x27;#1D3557&#x27;});
+    txt(g, s.x + 16, 48, `${s.enf} enfermera${s.enf &gt; 1 ? &#x27;s&#x27; : &#x27;&#x27;} + ${s.tens} TENS · ${Math.round(s.n / s.enf)} sillones por enfermera`, {class: &#x27;lbl&#x27;});
+    const filas = Math.ceil(s.n / s.cols), x0 = s.x + 18;
+    for (let i = 0; i &lt; s.n; i++) {
+      const fx = x0 + (i % s.cols) * 52, fy = 66 + Math.floor(i / s.cols) * (filas &gt; 1 ? 52 : 0) + (filas &gt; 1 ? 0 : 26);
+      const r = el(&#x27;rect&#x27;, {x: fx, y: fy, width: 40, height: 40, rx: 9, &#x27;stroke-width&#x27;: 2}, g);
+      const p = el(&#x27;circle&#x27;, {cx: fx + 20, cy: fy + 20, r: 8, fill: &#x27;#fff&#x27;}, g);
+      sillones.push({r, p, ocupado: rnd() &lt; .6});
+    }
+    const px = s.x + s.w - 32 - (s.enf + s.tens - 1) * 50;
+    for (let j = 0; j &lt; s.enf; j++) persona(g, px + j * 50, 112, &#x27;#A16207&#x27;, &#x27;Enf.&#x27;);
+    for (let j = 0; j &lt; s.tens; j++) persona(g, px + (s.enf + j) * 50, 112, &#x27;#0F766E&#x27;, &#x27;TENS&#x27;);
+  }
+  let k = 0;
+  anims.push((t, dt) =&gt; {
+    k += dt; if (k &gt; 1.4) { k = 0; const x = sillones[Math.floor(rnd() * sillones.length)]; x.ocupado = !x.ocupado; }
+    for (const x of sillones) {
+      x.r.setAttribute(&#x27;fill&#x27;, x.ocupado ? &#x27;#DCEBF7&#x27; : &#x27;#fff&#x27;); x.r.setAttribute(&#x27;stroke&#x27;, x.ocupado ? COL.P3 : &#x27;#CBD5E1&#x27;);
+      x.p.setAttribute(&#x27;opacity&#x27;, x.ocupado ? 1 : 0); x.p.setAttribute(&#x27;fill&#x27;, COL.P3);
+    }
+  });
+})();
+
 // ── Bucle unico de animacion ──────────────────────────────────────────────────────────────────
 const lento = window.matchMedia &amp;&amp; matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches ? .35 : 1;
 let T = 0, last = null;
@@ -795,7 +995,7 @@ también el método original de Pham et al., que mira un solo recurso (en su est
   &lt;/svg&gt;
 &lt;/div&gt;
 &lt;script&gt;
-const D = {&quot;L&quot;: 4, &quot;lam&quot;: &quot;6&quot;, &quot;mezcla&quot;: [3.0, 32.0, 40.0, 25.0], &quot;instancias&quot;: 8, &quot;colores&quot;: {&quot;P1&quot;: &quot;#E63946&quot;, &quot;P2&quot;: &quot;#E08C56&quot;, &quot;P3&quot;: &quot;#2F6E9E&quot;, &quot;P4&quot;: &quot;#6C5DD3&quot;}, &quot;nombres&quot;: {&quot;P1&quot;: &quot;Urgencia inmediata&quot;, &quot;P2&quot;: &quot;Urgente&quot;, &quot;P3&quot;: &quot;Estándar&quot;, &quot;P4&quot;: &quot;Menor urgencia&quot;}, &quot;regresor&quot;: &quot;XGBoost&quot;, &quot;tripartito&quot;: true, &quot;servidor&quot;: &quot;tres recursos: sillón, enfermería y carga de enfermería&quot;, &quot;estado&quot;: [{&quot;texto&quot;: &quot;&quot;, &quot;color&quot;: &quot;transparent&quot;}, {&quot;texto&quot;: &quot;&quot;, &quot;color&quot;: &quot;transparent&quot;}, {&quot;texto&quot;: &quot;&quot;, &quot;color&quot;: &quot;transparent&quot;}]};
+const D = {&quot;L&quot;: 6, &quot;lam&quot;: &quot;3,75&quot;, &quot;mezcla&quot;: [3.0, 32.0, 40.0, 25.0], &quot;instancias&quot;: 8, &quot;colores&quot;: {&quot;P1&quot;: &quot;#E63946&quot;, &quot;P2&quot;: &quot;#E08C56&quot;, &quot;P3&quot;: &quot;#2F6E9E&quot;, &quot;P4&quot;: &quot;#6C5DD3&quot;}, &quot;nombres&quot;: {&quot;P1&quot;: &quot;Urgencia inmediata&quot;, &quot;P2&quot;: &quot;Urgente&quot;, &quot;P3&quot;: &quot;Estándar&quot;, &quot;P4&quot;: &quot;Menor urgencia&quot;}, &quot;regresor&quot;: &quot;XGBoost&quot;, &quot;tripartito&quot;: true, &quot;servidor&quot;: &quot;tres recursos: sillón, enfermería y carga de enfermería&quot;, &quot;estado&quot;: [{&quot;texto&quot;: &quot;&quot;, &quot;color&quot;: &quot;transparent&quot;}, {&quot;texto&quot;: &quot;&quot;, &quot;color&quot;: &quot;transparent&quot;}, {&quot;texto&quot;: &quot;&quot;, &quot;color&quot;: &quot;transparent&quot;}]};
 const NS = &#x27;http://www.w3.org/2000/svg&#x27;;
 const el = (tag, a, p) =&gt; { const e = document.createElementNS(NS, tag);
   for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
@@ -1120,7 +1320,7 @@ y sin el programa M no se puede agendar a los programados. Los pacientes del Pas
 aprendía, igual que en la realidad, donde cada paciente que llega es distinto.</div></div>
 <footer>Prototipo de agendamiento de quimioterapia que considera tres recursos a la vez: sillón, enfermería y carga de enfermería.
 Une el método de agendamiento en línea de Pham et al. (2023), creado para radioterapia, con el modelo de sillones, enfermería y
-agudeza de Karakaya, Gul y Çelik (2023). Todos los pacientes del prototipo son simulados.</footer>
+agudeza de Karakaya, Gul y Çelik (2023), ajustado con las directrices del equipo clínico. Todos los pacientes del prototipo son simulados. Prueba el <a href="https://sebalebuy1.github.io/agendador-quimioterapia/">prototipo funcional del agendador</a>.</footer>
 </main>
 <script>
 // Ajusta el alto de cada animación a su contenido (el folleto se escala con el ancho de la ventana)
