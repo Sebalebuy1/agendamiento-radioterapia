@@ -151,7 +151,8 @@ del equipo clínico: control antes de cada ciclo, días orales, farmacia, salas 
     ciclo hay un &lt;b&gt;control con el oncólogo&lt;/b&gt;: sin ese control el ciclo no puede empezar, y debe empezar dentro de los 7 días
     siguientes. Recién entonces se agendan las &lt;b&gt;sesiones&lt;/b&gt;: en sillón o, si la droga es oral, en casa. En la animación, cada
     paciente que se agenda ocupa cupos en tres sillones; cuando se llenan, los pacientes paliativos que llegan después ya no
-    alcanzan a empezar a tiempo.&lt;/p&gt;
+    alcanzan a empezar a tiempo. &lt;i&gt;La animación es solo ilustrativa: usa 3 sillones para que se lea fácil. El centro que
+    estudia este proyecto tiene 2 salas, una con 7 sillones y otra con 12 (19 en total), como se ve en la sección 03.&lt;/i&gt;&lt;/p&gt;
   &lt;div class=&quot;tipos&quot;&gt;
     &lt;div class=&quot;tp&quot; style=&quot;border-top-color:#E63946&quot;&gt;&lt;h3&gt;Cuidados paliativos&lt;/h3&gt;&lt;span class=&quot;pz&quot;&gt;Inicio en 5 días (GES)&lt;/span&gt;
       &lt;p&gt;Busca aliviar el dolor y otros síntomas y mejorar la calidad de vida. Es el caso urgente: va directo al primer cupo libre.&lt;/p&gt;&lt;/div&gt;
@@ -482,7 +483,7 @@ $(&#x27;chipsCat&#x27;).innerHTML = CATS.map(c =&gt; `&lt;span class=&quot;chip&
   }
   // Agenda: 3 linacs x 4 carriles; los dias corren hacia la izquierda
   const X0 = 160, X1 = 1165, DW = 26, Y0 = 138, LH = 9, LG = 14, NL = 3, NC = 4;
-  txt(sv, 10, 118, &#x27;Agenda de 3 sillones (cada fila delgada: un cupo del sillón por día)&#x27;, {class: &#x27;lblb&#x27;});
+  txt(sv, 10, 118, &#x27;Agenda ilustrativa de 3 sillones (el centro real tiene 19, en 2 salas) · cada fila delgada: un cupo del sillón por día&#x27;, {class: &#x27;lblb&#x27;});
   const alerta = txt(sv, 690, 102, &#x27;&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 12.5, &#x27;font-weight&#x27;: 700, fill: RED});
   for (let l = 0; l &lt; NL; l++) {
     const y = Y0 + l * (NC * LH + LG);
