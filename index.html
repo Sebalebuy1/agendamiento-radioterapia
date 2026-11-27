@@ -177,7 +177,7 @@ del equipo clínico: control antes de cada ciclo, días orales, farmacia, salas 
     detecta &lt;b&gt;toxicidad&lt;/b&gt; (por ejemplo, defensas bajas en el examen de sangre), el ciclo completo se posterga en bloque, sin
     salir de la &lt;b&gt;tolerancia&lt;/b&gt; que fija su protocolo. Como el agendamiento es dinámico, el sistema reasigna al paciente
     automáticamente: el sillón queda libre para otro paciente y la farmacia recibe aviso.&lt;/p&gt;
-  &lt;div class=&quot;card&quot; style=&quot;padding:10px 12px&quot;&gt;&lt;svg viewBox=&quot;0 0 1180 262&quot; id=&quot;svCiclo&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
+  &lt;div class=&quot;card&quot; style=&quot;padding:10px 12px&quot;&gt;&lt;svg viewBox=&quot;0 0 1180 264&quot; id=&quot;svCiclo&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
   &lt;div class=&quot;g5&quot; style=&quot;margin-top:14px&quot;&gt;
     &lt;div class=&quot;card&quot;&gt;&lt;h3 style=&quot;margin-top:0&quot;&gt;Primero el control&lt;/h3&gt;&lt;p&gt;Ningún ciclo se agenda antes de su control con el
       oncólogo, y debe empezar dentro de los 7 días siguientes. Mientras antes, mejor.&lt;/p&gt;&lt;/div&gt;
@@ -872,72 +872,86 @@ $(&#x27;chipsCat&#x27;).innerHTML = CATS.map(c =&gt; `&lt;span class=&quot;chip&
   });
 })();
 
-// ══ 02 CICLO: control pre-ciclo, ventana de 7 dias, ciclo en bloque, oral y farmacia ═══════════
+// ══ 02 CICLO: diagrama de carriles (control, farmacia, sillon, oral) con ventana de inicio ═════════
 (function () {
-  const sv = $(&#x27;svCiclo&#x27;), X0 = 176, DW = 45, ND = 22, cx = d =&gt; X0 + d * DW + DW / 2;
-  const Y = {onc: 62, far: 118, sil: 172, oral: 226}, SIL = [0, 5], ORAL = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const sv = $(&#x27;svCiclo&#x27;), X0 = 176, DW = 45, ND = 22, cx = d =&gt; X0 + d * DW + DW / 2, xd = d =&gt; X0 + d * DW;
+  const TINTA = &#x27;#1F2D3D&#x27;, SUAVE = &#x27;#64748B&#x27;, LINEA = &#x27;#E3EAF2&#x27;, FARM = &#x27;#D98E2B&#x27;, ORAL = &#x27;#6C5DD3&#x27;, MARCO = &#x27;#94A3B8&#x27;;
+  const Y = {onc: 66, far: 114, sil: 160, oral: 206}, SIL = [0, 7], ORALES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const defs = el(&#x27;defs&#x27;, {}, sv);
+  const flecha = (id, col) =&gt; { const m = el(&#x27;marker&#x27;, {id, viewBox: &#x27;0 0 10 10&#x27;, refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: &#x27;auto-start-reverse&#x27;}, defs);
+    el(&#x27;path&#x27;, {d: &#x27;M0,1 L9,5 L0,9 Z&#x27;, fill: col}, m); };
+  flecha(&#x27;flCiclo&#x27;, &#x27;#2E7D5B&#x27;); flecha(&#x27;flCicloG&#x27;, MARCO);
+  // Reticula: eje de dias y carriles
   const fondo = el(&#x27;g&#x27;, {}, sv);
-  for (let d = 0; d &lt; ND; d++) {
-    el(&#x27;rect&#x27;, {x: X0 + d * DW + 1, y: 32, width: DW - 2, height: 218, rx: 4, fill: &#x27;#F7FAFD&#x27;}, fondo);
-    txt(fondo, cx(d), 24, `día ${d + 1}`, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, class: &#x27;lbl&#x27;});
-  }
-  [[&#x27;Oncólogo&#x27;, &#x27;control pre-ciclo&#x27;, Y.onc], [&#x27;Farmacia&#x27;, &#x27;prepara la droga&#x27;, Y.far], [&#x27;Sillón&#x27;, &#x27;sesión en el centro&#x27;, Y.sil],
-   [&#x27;En casa&#x27;, &#x27;droga oral, cada día&#x27;, Y.oral]].forEach(([a, b, y]) =&gt; {
-    txt(sv, 0, y - 2, a, {&#x27;font-size&#x27;: 13, &#x27;font-weight&#x27;: 700, fill: &#x27;#1F2D3D&#x27;}); txt(sv, 0, y + 13, b, {class: &#x27;lbl&#x27;}); });
-  const ven = el(&#x27;rect&#x27;, {y: 34, height: 214, rx: 8, fill: &#x27;#FFE7A3&#x27;, opacity: .45}, sv);
-  const venT = txt(sv, 0, 245, &#x27;ventana para iniciar el ciclo: hasta 7 días tras el control&#x27;, {&#x27;font-size&#x27;: 11, &#x27;font-weight&#x27;: 700, fill: &#x27;#7A5200&#x27;});
-  // Bloque del ciclo (se dibuja relativo al dia 0 y se traslada al dia de inicio)
+  txt(fondo, 0, 18, &#x27;Día del calendario&#x27;, {&#x27;font-size&#x27;: 10.5, fill: SUAVE, &#x27;font-weight&#x27;: 600});
+  for (let d = 0; d &lt;= ND; d++) el(&#x27;line&#x27;, {x1: xd(d), y1: 28, x2: xd(d), y2: 228, stroke: d % 7 === 0 ? &#x27;#D5DEE8&#x27; : &#x27;#EEF2F7&#x27;, &#x27;stroke-width&#x27;: 1}, fondo);
+  for (let d = 0; d &lt; ND; d++) txt(fondo, cx(d), 18, `${d + 1}`, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 10.5, fill: SUAVE});
+  [28, 90, 137, 183, 228].forEach(y =&gt; el(&#x27;line&#x27;, {x1: 0, y1: y, x2: xd(ND), y2: y, stroke: LINEA, &#x27;stroke-width&#x27;: 1}, fondo));
+  [[&#x27;Oncólogo&#x27;, &#x27;control pre-ciclo&#x27;, Y.onc], [&#x27;Farmacia&#x27;, &#x27;preparación&#x27;, Y.far], [&#x27;Sillón&#x27;, &#x27;infusión en el centro&#x27;, Y.sil],
+   [&#x27;Domicilio&#x27;, &#x27;dosis oral diaria&#x27;, Y.oral]].forEach(([a, b, y]) =&gt; {
+    txt(sv, 0, y - 2, a, {&#x27;font-size&#x27;: 12.5, &#x27;font-weight&#x27;: 700, fill: TINTA}); txt(sv, 0, y + 12, b, {&#x27;font-size&#x27;: 10.5, fill: SUAVE}); });
+  // Ventana de inicio: banda tenue + cota inferior
+  const ven = el(&#x27;rect&#x27;, {y: 29, height: 198, fill: &#x27;#F2B544&#x27;, opacity: .12}, sv);
+  const cota = el(&#x27;g&#x27;, {}, sv);
+  const cotaL = el(&#x27;line&#x27;, {y1: 240, y2: 240, stroke: &#x27;#9A6A00&#x27;, &#x27;stroke-width&#x27;: 1.2}, cota);
+  const cotaA = el(&#x27;line&#x27;, {y1: 234, y2: 246, stroke: &#x27;#9A6A00&#x27;, &#x27;stroke-width&#x27;: 1.2}, cota);
+  const cotaB = el(&#x27;line&#x27;, {y1: 234, y2: 246, stroke: &#x27;#9A6A00&#x27;, &#x27;stroke-width&#x27;: 1.2}, cota);
+  const cotaT = txt(cota, 0, 256, &#x27;ventana de inicio: hasta 7 días tras el control&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 10.5, &#x27;font-weight&#x27;: 600, fill: &#x27;#7A5200&#x27;});
+  // Bloque del ciclo, dibujado relativo al dia 0 y trasladado al inicio
   function bloque(fantasma) {
-    const g = el(&#x27;g&#x27;, {}, sv);
-    SIL.forEach((r, j) =&gt; {
-      el(&#x27;rect&#x27;, {x: X0 + (r - .35) * DW + 6, y: Y.far - 8, width: DW * .55, height: 14, rx: 4,
-        fill: fantasma ? &#x27;none&#x27; : &#x27;#F5C451&#x27;, stroke: fantasma ? &#x27;#B98500&#x27; : &#x27;none&#x27;, &#x27;stroke-dasharray&#x27;: fantasma ? &#x27;4 3&#x27; : &#x27;&#x27;}, g);
-      el(&#x27;rect&#x27;, {x: X0 + r * DW + 4, y: Y.sil - 14, width: DW - 8, height: 28, rx: 6,
-        fill: fantasma ? &#x27;none&#x27; : AZUL, stroke: fantasma ? &#x27;#94A3B8&#x27; : &#x27;none&#x27;, &#x27;stroke-dasharray&#x27;: fantasma ? &#x27;4 3&#x27; : &#x27;&#x27;}, g);
-      txt(g, cx(r), Y.sil + 4, `D${r === 0 ? 1 : 8}`, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 11, &#x27;font-weight&#x27;: 700, fill: fantasma ? &#x27;#94A3B8&#x27; : &#x27;#fff&#x27;});
+    const g = el(&#x27;g&#x27;, {}, sv), punteado = fantasma ? {&#x27;stroke-dasharray&#x27;: &#x27;4 3&#x27;} : {};
+    SIL.forEach(r =&gt; {
+      el(&#x27;rect&#x27;, Object.assign({x: xd(r) - DW * .42, y: Y.far - 6, width: DW * .42 + 2, height: 12, rx: 2,
+        fill: fantasma ? &#x27;none&#x27; : FARM, stroke: fantasma ? MARCO : &#x27;none&#x27;, &#x27;stroke-width&#x27;: 1.2}, punteado), g);
+      el(&#x27;rect&#x27;, Object.assign({x: xd(r) + 3, y: Y.sil - 13, width: DW - 6, height: 26, rx: 3,
+        fill: fantasma ? &#x27;none&#x27; : AZUL, stroke: fantasma ? MARCO : &#x27;none&#x27;, &#x27;stroke-width&#x27;: 1.2}, punteado), g);
+      txt(g, cx(r), Y.sil + 4, r === 0 ? &#x27;D1&#x27; : &#x27;D8&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 11, &#x27;font-weight&#x27;: 700, fill: fantasma ? MARCO : &#x27;#fff&#x27;});
     });
-    ORAL.forEach(r =&gt; el(&#x27;rect&#x27;, {x: cx(r) - 9, y: Y.oral - 5, width: 18, height: 10, rx: 5, fill: fantasma ? &#x27;none&#x27; : &#x27;#fff&#x27;,
-      stroke: fantasma ? &#x27;#CBD5E1&#x27; : &#x27;#6C5DD3&#x27;, &#x27;stroke-width&#x27;: 1.6, &#x27;stroke-dasharray&#x27;: fantasma ? &#x27;3 3&#x27; : &#x27;&#x27;}, g));
+    el(&#x27;line&#x27;, Object.assign({x1: cx(ORALES[0]), y1: Y.oral, x2: cx(ORALES[ORALES.length - 1]), y2: Y.oral,
+      stroke: fantasma ? MARCO : ORAL, &#x27;stroke-width&#x27;: 1.5, opacity: fantasma ? 1 : .45}, punteado), g);
+    ORALES.forEach(r =&gt; el(&#x27;circle&#x27;, {cx: cx(r), cy: Y.oral, r: 4.5, fill: fantasma ? &#x27;#fff&#x27; : ORAL,
+      stroke: fantasma ? MARCO : &#x27;#fff&#x27;, &#x27;stroke-width&#x27;: 1.5}, g));
     return g;
   }
   const viejo = bloque(true), ciclo = bloque(false);
-  const libre = txt(sv, 0, Y.sil + 30, &#x27;sillón liberado&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 11, &#x27;font-weight&#x27;: 700, fill: &#x27;#64748B&#x27;});
-  const avisoF = txt(sv, 0, Y.far + 22, &#x27;✕ aviso: no preparar&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 11, &#x27;font-weight&#x27;: 700, fill: RED});
-  const etqF = txt(sv, 0, Y.far + 22, &#x27;se prepara la noche anterior · vence en 12–14 h&#x27;, {&#x27;font-size&#x27;: 10.5, fill: &#x27;#7A5200&#x27;});
-  const etqO = txt(sv, 0, Y.oral + 22, &#x27;días solo orales: no ocupan sillón&#x27;, {&#x27;font-size&#x27;: 10.5, fill: &#x27;#6C5DD3&#x27;});
-  // Control con el oncologo
-  const ctl = el(&#x27;g&#x27;, {}, sv), ctlC = el(&#x27;circle&#x27;, {r: 13}, ctl);
-  const ctlX = txt(ctl, 0, 5, &#x27;C&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 12, &#x27;font-weight&#x27;: 800, fill: &#x27;#fff&#x27;});
-  const ctlT = txt(sv, 0, Y.onc + 30, &#x27;&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 11, &#x27;font-weight&#x27;: 700});
-  const espera = txt(sv, 0, Y.onc + 4, &#x27;&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 11.5, &#x27;font-weight&#x27;: 700, fill: &#x27;#1F7A50&#x27;});
-  const flecha = el(&#x27;line&#x27;, {y1: Y.onc, y2: Y.onc, stroke: &#x27;#2E9E6B&#x27;, &#x27;stroke-width&#x27;: 2, &#x27;stroke-dasharray&#x27;: &#x27;4 3&#x27;}, sv);
+  const etqF = txt(sv, 0, Y.far + 20, &#x27;se prepara la víspera · vida útil 12–14 h&#x27;, {&#x27;font-size&#x27;: 10.5, fill: &#x27;#8A5A00&#x27;});
+  const etqO = txt(sv, 0, Y.oral + 4, &#x27;días solo orales: sin sillón ni personal&#x27;, {&#x27;font-size&#x27;: 10.5, fill: ORAL});
+  const libre = txt(sv, 0, Y.sil + 27, &#x27;sillón liberado&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 10.5, &#x27;font-weight&#x27;: 600, fill: SUAVE});
+  const avisoF = txt(sv, 0, Y.far + 20, &#x27;aviso a farmacia&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 10.5, &#x27;font-weight&#x27;: 600, fill: RED});
+  // Control: hito en rombo
+  const ctl = el(&#x27;g&#x27;, {}, sv);
+  const ctlR = el(&#x27;rect&#x27;, {x: -8, y: -8, width: 16, height: 16, transform: &#x27;rotate(45)&#x27;, &#x27;stroke-width&#x27;: 2, stroke: &#x27;#fff&#x27;}, ctl);
+  const ctlT = txt(sv, 0, Y.onc + 22, &#x27;&#x27;, {&#x27;font-size&#x27;: 10.5, &#x27;font-weight&#x27;: 700});
+  // Espera: flecha acotada del control al inicio
+  const esp = el(&#x27;line&#x27;, {y1: Y.onc, y2: Y.onc, stroke: &#x27;#2E7D5B&#x27;, &#x27;stroke-width&#x27;: 1.5, &#x27;marker-end&#x27;: &#x27;url(#flCiclo)&#x27;}, sv);
+  const espT = txt(sv, 0, Y.onc - 8, &#x27;&#x27;, {&#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-size&#x27;: 10.5, &#x27;font-weight&#x27;: 700, fill: &#x27;#2E7D5B&#x27;});
+  const guia = el(&#x27;line&#x27;, {y1: Y.onc + 10, y2: Y.sil - 15, stroke: &#x27;#2E7D5B&#x27;, &#x27;stroke-width&#x27;: 1, &#x27;stroke-dasharray&#x27;: &#x27;2 3&#x27;, opacity: .7}, sv);
   const msg = {textContent: &#x27;&#x27;};  // sin mensajes dinamicos bajo el diagrama
   const C0 = 1, S0 = 3, C1 = 6, S1 = 8, T = 14;
   anims.push(t =&gt; {
     const k = t % T;
     const c = k &lt; 5.2 ? C0 : k &lt; 6.2 ? lerp(C0, C1, ease((k - 5.2) / 1)) : C1;
     const s = k &lt; 6.4 ? S0 : k &lt; 7.8 ? lerp(S0, S1, ease((k - 6.4) / 1.4)) : S1;
-    const cancelado = k &gt;= 4.2 &amp;&amp; k &lt; 6.2;
+    const cancelado = k &gt;= 4.2 &amp;&amp; k &lt; 6.2, quieto = k &lt; 4.2 || k &gt;= 7.8, movido = k &gt;= 7.8;
     ctl.setAttribute(&#x27;transform&#x27;, `translate(${cx(c)},${Y.onc})`);
-    ctlC.setAttribute(&#x27;fill&#x27;, cancelado ? RED : &#x27;#1D3557&#x27;); ctlX.textContent = cancelado ? &#x27;✕&#x27; : &#x27;C&#x27;;
-    ctlT.setAttribute(&#x27;x&#x27;, cx(c)); ctlT.setAttribute(&#x27;fill&#x27;, cancelado ? RED : &#x27;#1D3557&#x27;);
-    ctlT.textContent = cancelado ? &#x27;cancelado o toxicidad&#x27; : k &gt;= 6.2 ? &#x27;nuevo control&#x27; : &#x27;control&#x27;;
-    ven.setAttribute(&#x27;x&#x27;, X0 + c * DW + 2); ven.setAttribute(&#x27;width&#x27;, 8 * DW - 4); venT.setAttribute(&#x27;x&#x27;, X0 + c * DW + 8);
-    ciclo.setAttribute(&#x27;transform&#x27;, `translate(${(s) * DW},0)`);
+    ctlR.setAttribute(&#x27;fill&#x27;, cancelado ? RED : &#x27;#1D3557&#x27;);
+    ctlT.setAttribute(&#x27;x&#x27;, cx(c) + 14); ctlT.setAttribute(&#x27;fill&#x27;, cancelado ? RED : TINTA);
+    ctlT.setAttribute(&#x27;text-anchor&#x27;, &#x27;start&#x27;);
+    ctlT.textContent = cancelado ? &#x27;control cancelado o toxicidad&#x27; : k &gt;= 6.2 ? &#x27;nuevo control&#x27; : &#x27;control&#x27;;
+    ven.setAttribute(&#x27;x&#x27;, xd(c)); ven.setAttribute(&#x27;width&#x27;, 8 * DW);
+    cotaL.setAttribute(&#x27;x1&#x27;, xd(c) + 2); cotaL.setAttribute(&#x27;x2&#x27;, xd(c + 8) - 2);
+    cotaA.setAttribute(&#x27;x1&#x27;, xd(c) + 2); cotaA.setAttribute(&#x27;x2&#x27;, xd(c) + 2);
+    cotaB.setAttribute(&#x27;x1&#x27;, xd(c + 8) - 2); cotaB.setAttribute(&#x27;x2&#x27;, xd(c + 8) - 2);
+    cotaT.setAttribute(&#x27;x&#x27;, xd(c) + 4 * DW);
+    ciclo.setAttribute(&#x27;transform&#x27;, `translate(${s * DW},0)`);
     viejo.setAttribute(&#x27;transform&#x27;, `translate(${S0 * DW},0)`);
-    const moviendo = k &gt;= 6.4;
-    viejo.style.opacity = moviendo ? clamp((k - 6.4) * 2, 0, 1) : 0;
-    libre.setAttribute(&#x27;x&#x27;, cx(S0)); libre.style.opacity = k &gt;= 7.8 ? 1 : 0;
-    avisoF.setAttribute(&#x27;x&#x27;, cx(S0)); avisoF.style.opacity = k &gt;= 7.8 ? 1 : 0;
-    etqF.setAttribute(&#x27;x&#x27;, X0 + (s + 1) * DW + 4); etqO.setAttribute(&#x27;x&#x27;, X0 + (s + 10) * DW + 6);
-    const quieto = k &lt; 4.2 || k &gt;= 7.8;
-    flecha.setAttribute(&#x27;x1&#x27;, cx(c) + 15); flecha.setAttribute(&#x27;x2&#x27;, cx(s) - 4); flecha.style.opacity = quieto ? 1 : 0;
-    espera.setAttribute(&#x27;x&#x27;, (cx(c) + cx(s)) / 2); espera.textContent = quieto ? `espera ${Math.round(s - c)} días` : &#x27;&#x27;;
-    espera.setAttribute(&#x27;y&#x27;, Y.onc - 8);
-    msg.textContent = k &lt; 4.2 ? &#x27;1 · El control con el oncólogo habilita el ciclo, que empieza dentro de los 7 días siguientes (mejor antes).&#x27;
-      : k &lt; 6.2 ? &#x27;2 · El médico cancela el control o detecta toxicidad (por ejemplo, defensas bajas): el ciclo se posterga al día 7, dentro de su tolerancia.&#x27;
-      : k &lt; 7.8 ? &#x27;3 · El agendador lo reasigna solo y el ciclo se mueve en bloque: el día 1, el día 8 y los días orales mantienen su separación.&#x27;
-      : &#x27;4 · El sillón queda libre para otro paciente y la farmacia recibe aviso para no preparar drogas que se perderían.&#x27;;
+    viejo.style.opacity = k &gt;= 6.4 ? clamp((k - 6.4) * 2, 0, 1) : 0;
+    libre.setAttribute(&#x27;x&#x27;, cx(S0)); libre.style.opacity = movido ? 1 : 0;
+    avisoF.setAttribute(&#x27;x&#x27;, xd(S0) - DW * .2); avisoF.style.opacity = movido ? 1 : 0;
+    etqF.setAttribute(&#x27;x&#x27;, xd(s + 7) + 8); etqO.setAttribute(&#x27;x&#x27;, cx(s + 9) + 14);
+    esp.setAttribute(&#x27;x1&#x27;, cx(c) + 12); esp.setAttribute(&#x27;x2&#x27;, xd(s) + 1); esp.style.opacity = quieto ? 1 : 0;
+    guia.setAttribute(&#x27;x1&#x27;, xd(s) + 3); guia.setAttribute(&#x27;x2&#x27;, xd(s) + 3); guia.style.opacity = quieto ? .7 : 0;
+    espT.setAttribute(&#x27;x&#x27;, (cx(c) + xd(s)) / 2 + 6); espT.textContent = quieto ? `espera ${Math.round(s - c)} días` : &#x27;&#x27;;
   });
 })();
 
