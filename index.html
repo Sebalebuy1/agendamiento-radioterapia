@@ -236,14 +236,26 @@ del equipo clínico: control antes de cada ciclo, días orales, farmacia, salas 
 &lt;!-- ── 04 SERVIDOR ───────────────────────────────────────────────────────── --&gt;
 &lt;div class=&quot;sec&quot;&gt;
   &lt;div class=&quot;sh&quot;&gt;&lt;span class=&quot;num&quot;&gt;04&lt;/span&gt;&lt;h2&gt;Para atender a un paciente no basta el sillón: deben coincidir tres cosas&lt;/h2&gt;&lt;/div&gt;
-  &lt;p class=&quot;lead&quot;&gt;Esta tesis une dos estudios. El primero (Pham et al., 2023) creó un método para decidir el día de inicio a
-    medida que llegan los pacientes, pero en radioterapia y mirando un solo recurso: la máquina. El segundo (Karakaya, Gul y
+  &lt;p class=&quot;lead&quot;&gt;Esta tesis une dos estudios. El primero (Pham et al., 2023), hecho en radioterapia y con un solo recurso (la
+    máquina), propone un método &lt;b&gt;online&lt;/b&gt;: cada vez que llega un paciente se decide su fecha sin saber quién llegará después.
+    Para eso, primero se resuelven muchas agendas como si se conociera el futuro y se anota cuántos días convenía hacer esperar a
+    cada paciente; con esos ejemplos se entrena un programa (M) que, mirando la ocupación de ese momento, &lt;b&gt;sugiere una
+    espera&lt;/b&gt;. El paciente se agenda en el primer día libre desde esa espera, y su tratamiento completo queda reservado desde
+    el inicio. Esta tesis toma de Pham esas tres ideas: decidir al llegar, aprender la espera del futuro conocido y reservar el
+    tratamiento completo. El segundo (Karakaya, Gul y
     Çelik, 2023), hecho en quimioterapia, muestra que una sesión ocurre únicamente si en ese turno coinciden tres cosas: un
     &lt;b&gt;sillón&lt;/b&gt; libre, un &lt;b&gt;enfermero o enfermera&lt;/b&gt; disponible y que su &lt;b&gt;carga de trabajo&lt;/b&gt; no se pase del límite.
     La tesis toma el método del primero y lo aplica a los tres recursos del segundo: el sillón ocupa el lugar de la máquina.
     Así, en cada turno se atiende solo a tantos pacientes como permita &lt;b&gt;lo que se acabe primero&lt;/b&gt;: si hay sillones libres
     pero falta enfermería, manda la enfermería. En un centro real, además, los sillones están repartidos en salas y cada sala
     tiene su propio personal: enfermeras y técnicos en enfermería (TENS).&lt;/p&gt;
+  &lt;div class=&quot;card&quot; style=&quot;margin:0 0 14px;padding:12px 16px;background:#FFFBEB;border-color:#F3DFA2&quot;&gt;
+    &lt;h3 style=&quot;margin:0 0 4px;font-size:14.5px;color:#7A5200&quot;&gt;¿Y la regla de los 7 días tras el control?&lt;/h3&gt;
+    &lt;p style=&quot;margin:0;font-size:13px;color:#334155&quot;&gt;No se contradicen. La regla del centro fija &lt;b&gt;la ventana&lt;/b&gt;: el ciclo debe
+      empezar entre el control y 7 días después. El método de Pham decide &lt;b&gt;en qué día de esa ventana&lt;/b&gt;: la espera sugerida
+      por M nunca puede pasar de 7 días. Como esperar tiene un costo, M sugiere esperar solo cuando eso deja espacio para
+      pacientes paliativos que probablemente llegarán; si no, el ciclo empieza lo antes posible, como pide el equipo clínico.&lt;/p&gt;
+  &lt;/div&gt;
   &lt;div class=&quot;card&quot; style=&quot;display:grid;grid-template-columns:380px 1fr;gap:10px;padding:10px 14px&quot;&gt;
     &lt;svg viewBox=&quot;0 0 380 330&quot; id=&quot;svVenn&quot;&gt;&lt;/svg&gt;
     &lt;svg viewBox=&quot;0 0 740 330&quot; id=&quot;svTira&quot;&gt;&lt;/svg&gt;
